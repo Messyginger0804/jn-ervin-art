@@ -4,7 +4,7 @@ import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/nunito/latin-400.css';
 import '@fontsource/nunito/latin-700.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESC, INDEXABLE, THEME_COLOR, DISCLAIMER, PROMO } from '../config';
+import { SITE_TITLE, SITE_DESC, INDEXABLE, THEME_COLOR, DISCLAIMER, PROMO, SCHOOL_URL } from '../config';
 const title = `${SITE_TITLE} | jnervin art performances & lessons`;
 ---
 <!doctype html>
@@ -38,6 +38,7 @@ const title = `${SITE_TITLE} | jnervin art performances & lessons`;
     <main id="main"><slot /></main>
     <slot name="after-main" />
     <footer class="site-footer">
+      <p><a href={SCHOOL_URL} target="_blank" rel="noopener">Visit J.N. Ervin Elementary →</a></p>
       <p>{DISCLAIMER}</p>
       {PROMO.enabled && <p class="site-footer__credit"><a href={PROMO.footerUrl} target="_blank" rel="noopener">{PROMO.label}</a></p>}
     </footer>

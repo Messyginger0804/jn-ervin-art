@@ -1,6 +1,7 @@
 import { utmUrl } from './lib/utm';
 
-export const SITE_TITLE = 'JNE Art';
+export const SITE_TITLE = 'J.N. Ervin Elementary Art';
+export const SCHOOL_URL = 'https://ervin.dallasisd.org/';
 export const SITE_DESC = 'Find school programs, performances and art lessons from the jnervin art YouTube channel, then like, subscribe and comment.';
 export const CHANNEL_URL = 'https://www.youtube.com/@jnervinart8889';
 export const SUBSCRIBE_URL = `${CHANNEL_URL}?sub_confirmation=1`;
