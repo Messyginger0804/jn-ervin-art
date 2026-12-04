@@ -5,7 +5,7 @@ interface Props { video: Video }
 const { video } = Astro.props;
 const date = formatDate(video);
 ---
-<li class="card">
+<li class="card rv">
   <a class="card__link" href={watchUrl(video.id)} target="_blank" rel="noopener">
     <span class="card__thumb">
       <img src={thumb(video.id)} alt="" width="480" height="360" loading="lazy" decoding="async" />

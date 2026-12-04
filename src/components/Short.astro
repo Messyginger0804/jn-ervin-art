@@ -4,7 +4,7 @@ import { thumb, shortUrl } from '../lib/videos';
 interface Props { video: Video }
 const { video } = Astro.props;
 ---
-<li class="short">
+<li class="short rv">
   <div class="lite" data-id={video.id} data-title={video.title}>
     <a class="lite__fallback" href={shortUrl(video.id)} target="_blank" rel="noopener" aria-label={`Play ${video.title} (opens on YouTube)`}>
       <img src={thumb(video.id)} alt="" width="480" height="360" loading="lazy" decoding="async" />

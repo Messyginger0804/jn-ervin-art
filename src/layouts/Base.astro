@@ -20,6 +20,10 @@ const title = `${SITE_TITLE} | jnervin art performances & lessons`;
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://i.ytimg.com" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 6000);
+    </script>
     <style is:global>
       @view-transition { navigation: auto; }
       @media (prefers-reduced-motion: reduce) {

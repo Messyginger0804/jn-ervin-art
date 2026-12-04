@@ -1,5 +1,7 @@
 ---
-import { SITE_TITLE, SUBSCRIBE_URL, CHANNEL_URL } from '../config';
+import { SITE_TITLE, SUBSCRIBE_URL } from '../config';
+const WORDS = ['Dance', 'Music', 'Painting', 'Theater', 'Singing', 'Art'];
+const PROGRAMS = ['Black History Program', 'Cinco de Mayo', 'Christmas', 'Halloween', 'Fall Show', 'Career Day'];
 ---
 <header class="hero">
   <svg class="hero__art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -13,9 +15,14 @@ import { SITE_TITLE, SUBSCRIBE_URL, CHANNEL_URL } from '../config';
     <circle cx="400" cy="40" r="26" fill="#2ec4b6" /><circle cx="440" cy="70" r="8" fill="#2ec4b6" />
     <circle cx="230" cy="290" r="18" fill="#8338ec" /><circle cx="560" cy="130" r="16" fill="#3a86ff" />
   </svg>
+  <canvas class="hero__gl" aria-hidden="true"></canvas>
   <div class="hero__in">
     <p class="hero__kicker">J.N. Ervin Elementary art class</p>
     <h1 class="hero__title">{SITE_TITLE}</h1>
+    <p class="hero__arts">
+      <span class="sr-only">These are the arts: {WORDS.join(', ')}.</span>
+      <span aria-hidden="true">This is <span class="kw" data-words={WORDS.join(',')}><span class="kw__word">Art</span><svg class="kw__line" viewBox="0 0 200 14" preserveAspectRatio="none" focusable="false"><path d="M4 9 C40 3 70 12 105 7 S170 4 196 8" pathLength="1" /></svg></span></span>
+    </p>
     <p class="hero__lead">Find the school programs, performances and art lessons from the <strong>jnervin art</strong> YouTube channel.</p>
     <p class="hero__cta">
       <a class="btn btn--sub" href={SUBSCRIBE_URL} target="_blank" rel="noopener">Subscribe on YouTube</a>
@@ -23,6 +30,15 @@ import { SITE_TITLE, SUBSCRIBE_URL, CHANNEL_URL } from '../config';
     </p>
   </div>
 </header>
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track">
+    {[0, 1].map((n) => (
+      <ul class="ribbon__set" data-dup={n}>
+        {PROGRAMS.map((p) => <li>{p}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
 <nav class="subnav" aria-label="Sections">
   <ul>
     <li><a href="#performances">Performances</a></li>

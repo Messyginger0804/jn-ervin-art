@@ -24,8 +24,22 @@ export function formatDate(v: Video): string {
   return new Date(v.publishedISO).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+const partNo = (v: Video): number | null => {
+  const m = (v.displayTitle ?? '').match(/Part (\d+)$/);
+  return m ? Number(m[1]) : null;
+};
+
+/** Newest-first list, except numbered "Part N" clips fill their own slots in ascending order. */
+export function partOrder<T extends Video>(items: T[]): T[] {
+  const slots = items.flatMap((v, i) => (partNo(v) === null ? [] : [i]));
+  const parts = slots.map((i) => items[i]!).sort((a, b) => partNo(a)! - partNo(b)!);
+  const out = [...items];
+  slots.forEach((slot, k) => { out[slot] = parts[k]!; });
+  return out;
+}
+
 export const performancesByYear = (() => {
   const m = new Map<number, Video[]>();
   for (const v of performances) m.set(v.year ?? 0, [...(m.get(v.year ?? 0) ?? []), v]);
-  return [...m.entries()].sort((a, b) => b[0] - a[0]);
+  return [...m.entries()].sort((a, b) => b[0] - a[0]).map(([y, vs]) => [y, partOrder(vs)] as [number, Video[]]);
 })();

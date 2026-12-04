@@ -26,6 +26,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .hero { position: relative; overflow: hidden; background: var(--yellow); }
 .hero__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.hero__gl.is-live { opacity: .92; }
 .hero__in { position: relative; max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; text-align: center; }
 .hero__in > * { background: transparent; }
 .hero__kicker { margin: 0; font: 700 .95rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; background: #fff; display: inline-block; padding: .2rem .8rem; border-radius: 99px; }
@@ -55,8 +57,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .yeargroup { max-width: 70rem; margin: 0 auto; }
 
 .grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-.card { background: #fff; border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden; box-shadow: 0 5px 0 var(--ink); transition: transform .15s; }
-.card:hover { transform: translateY(-3px); }
+.card { background: #fff; border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden; box-shadow: 0 5px 0 var(--ink); transition: transform .15s; transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); will-change: auto; }
+.card:hover { --ty: -3px; }
 .card__link { display: block; color: inherit; text-decoration: none; height: 100%; }
 .card__thumb { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--ink); }
 .card__thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -95,3 +97,50 @@ ul { list-style: none; margin: 0; padding: 0; }
 .site-footer p { max-width: 42rem; margin: 0 auto .6rem; }
 .site-footer a { color: var(--yellow); }
 .site-footer__credit { font-size: .85rem; }
+
+/* ---- Motion layer. Everything below is progressive: content is visible unless JS adds .js and motion is allowed. ---- */
+.hero__arts { margin: 0 auto 1rem; font: 700 clamp(1.5rem, 6vw, 2.4rem)/1.2 var(--font-head); background: rgba(255,255,255,.92); display: inline-block; padding: .25rem 1.1rem .45rem; border-radius: var(--radius); }
+.kw { display: inline-block; position: relative; color: var(--pink-d); min-width: 2ch; }
+.kw__word { display: inline-block; }
+.kw__line { position: absolute; left: 0; bottom: -.28em; width: 100%; height: .3em; overflow: visible; }
+.kw__line path { fill: none; stroke: var(--pink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+
+.ribbon { background: var(--ink); color: var(--yellow); overflow: hidden; border-block: 3px solid #fff; }
+.ribbon__track { display: flex; width: max-content; animation: ribbon 38s linear infinite; }
+.ribbon__set { display: flex; flex: none; }
+.ribbon__set li { padding: .55rem 0; font: 700 1.05rem var(--font-head); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.ribbon__set li::after { content: "\2726"; margin: 0 1.4rem; color: var(--teal); }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon__track { width: auto; flex-wrap: wrap; justify-content: center; }
+  .ribbon__set { flex-wrap: wrap; justify-content: center; padding: 0 1rem; }
+  .ribbon__set[data-dup="1"] { display: none; }
+}
+
+.section, .help { position: relative; overflow: hidden; }
+.section > *:not(.blob), .help > *:not(.blob) { position: relative; z-index: 1; }
+.blob { position: absolute; z-index: 0; pointer-events: none; display: block; }
+.section > .blob, .help > .blob { max-width: none; margin: 0; }
+.blob--spot { width: 9rem; height: 9rem; border-radius: 52% 48% 55% 45%; border: 1.1rem solid rgba(255,159,28,.28); }
+.blob--spot::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: rgba(31,27,58,.12); }
+.blob--swirl { width: 11rem; height: 11rem; border-radius: 50%; background: repeating-radial-gradient(circle at 40% 40%, rgba(58,134,255,.22) 0 .7rem, rgba(255,210,63,.22) .7rem 1.4rem); }
+.help .blob--swirl { background: repeating-radial-gradient(circle at 40% 40%, rgba(255,255,255,.14) 0 .7rem, rgba(255,210,63,.2) .7rem 1.4rem); }
+.section > .blob:nth-of-type(1), .help > .blob:nth-of-type(1) { top: 6%; right: -3rem; }
+.section > .blob:nth-of-type(2) { bottom: 8%; left: -4rem; }
+.section > .blob--swirl:first-of-type { left: -4rem; right: auto; }
+
+.splat { position: absolute; z-index: 30; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity: 0; translate: 0 26px; }
+  .js .rv.rv-done { opacity: 1; translate: none; }
+  .js .swipe { position: relative; overflow: hidden; }
+  .js .swipe::after { content: ""; position: absolute; inset: 0; background: var(--pink); transform: translateX(var(--x, 0%)); }
+  .js .section:nth-of-type(2n) .swipe::after { background: var(--blue); }
+  .js .section:nth-of-type(3n) .swipe::after { background: var(--purple); }
+  .js .swipe.rv-done::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__gl { display: none; }
+  .card { transform: none; }
+}
