@@ -41,7 +41,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn--ghost { background: #fff; color: var(--ink); }
 .btn--ghost:hover { background: var(--tint); }
 
-.subnav { position: sticky; top: 0; z-index: 10; background: var(--ink); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.subnav { position: sticky; top: 0; z-index: 10; overflow-x: auto;
+  /* Edge hints, CSS only: the local covers match the bar colour and ride with the content, hiding the scroll-attached glow at each end. A glow shows only on a side that still has hidden links; nothing shows when all links fit. */
+  background:
+    linear-gradient(to right, var(--ink) 40%, transparent) left center / 3rem 100% no-repeat local,
+    linear-gradient(to left, var(--ink) 40%, transparent) right center / 3rem 100% no-repeat local,
+    linear-gradient(to right, rgba(255,255,255,.4), transparent) left center / 1.5rem 100% no-repeat scroll,
+    linear-gradient(to left, rgba(255,255,255,.4), transparent) right center / 1.5rem 100% no-repeat scroll,
+    var(--ink); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .subnav::-webkit-scrollbar { display: none; }
 .subnav ul { display: flex; gap: .25rem; padding: .35rem .75rem; max-width: 70rem; margin: 0 auto; }
 .subnav a { display: block; color: #fff; text-decoration: none; padding: .5rem .9rem; border-radius: 99px; white-space: nowrap; font-weight: 700; }

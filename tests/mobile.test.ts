@@ -44,4 +44,10 @@ describe('mobile rules', () => {
   it('hero GL caps pixel ratio to 1 on coarse pointers', () => {
     expect(gl).toMatch(/coarse\.matches \? 1 : 1\.5/);
   });
+  it('subnav shows edge hints only where links are hidden (local covers over scroll shadows, no animation)', () => {
+    const rule = /\.subnav \{[^}]*\}/.exec(css)?.[0] ?? '';
+    expect(rule).toContain('overflow-x: auto');
+    expect(rule).toMatch(/background:[^;]*local[^;]*scroll/s);
+    expect(rule).not.toMatch(/animation|transition/);
+  });
 });
