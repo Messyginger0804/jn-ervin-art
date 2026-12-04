@@ -1,0 +1,20 @@
+---
+import type { Video } from '../data/schema';
+import { thumb, watchUrl, formatDate } from '../lib/videos';
+interface Props { video: Video }
+const { video } = Astro.props;
+const date = formatDate(video);
+---
+<li class="card">
+  <a class="card__link" href={watchUrl(video.id)} target="_blank" rel="noopener">
+    <span class="card__thumb">
+      <img src={thumb(video.id)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+      {video.durationText && <span class="card__dur">{video.durationText}</span>}
+    </span>
+    <span class="card__body">
+      {video.event && <span class="card__event">{video.event}</span>}
+      <span class="card__title">{video.title}<span class="sr-only"> (opens on YouTube in a new tab)</span></span>
+      {date && <span class="card__date">{date}</span>}
+    </span>
+  </a>
+</li>
