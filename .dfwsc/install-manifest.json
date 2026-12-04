@@ -58,7 +58,7 @@
     ".agents/skills/dfwsc-ship/SKILL.md": "51f059fb6688e240d7d598faa962acf395e164528e0b7629177d20d10144fd39",
     ".claude/skills/dfwsc-verify/SKILL.md": "81255c84edb32d45b41660f81095c193df7fdd89f18796c16ee02e1daaddd0b3",
     ".agents/skills/dfwsc-verify/SKILL.md": "81255c84edb32d45b41660f81095c193df7fdd89f18796c16ee02e1daaddd0b3",
-    ".dfwsc/config.json": "a39c8b45f46cde7ff6f6490cf283686b654efb61eaa561a0a6d2b50590084f6f"
+    ".dfwsc/config.json": "73903a33d3d3934227e9b72ff884a4e8c2dcdba267655a4180b36e0aafae20cc"
   },
   "merged": {
     ".claude/settings.json": {
