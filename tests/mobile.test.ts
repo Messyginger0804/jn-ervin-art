@@ -24,13 +24,13 @@ describe('mobile rules', () => {
     expect(base).toContain('viewport-fit=cover');
     expect(css).toContain('env(safe-area-inset-left)');
   });
-  it('touch block gives nav, CTA and links 44px targets and 16px text', () => {
+  it('touch block gives nav, CTA, close button and date label 44px targets and 16px text', () => {
     expect(touchBlock).toMatch(/\.subnav a[^}]*min-height: 44px/);
     expect(touchBlock).toMatch(/\.ad__cta[^}]*min-height: 44px/);
     expect(touchBlock).toMatch(/\.ad__x[^}]*2\.75rem/);
     expect(touchBlock).toMatch(/\.card__date[^}]*font-size: 1rem/);
   });
-  it('footer credit and ad badge meet the text-size floor on touch', () => {
+  it('copy is at least 16px and labels at least 12px on touch (footer credit, ad badge)', () => {
     expect(touchBlock).toMatch(/\.site-footer__credit[^}]*font-size: 1rem/);
     expect(touchBlock).toMatch(/\.ad__badge[^}]*font-size: \.75rem/);
   });
@@ -38,7 +38,7 @@ describe('mobile rules', () => {
     expect(tabBlock).toMatch(/\.ad--side \.ad__tab[^}]*min-width: 44px/);
     expect(tabBlock).toMatch(/\.ad--side \.ad__tab[^}]*min-height: 44px/);
   });
-  it('hero GL does not use a redundant orientationchange listener', () => {
+  it('guards against a re-added orientationchange listener in hero GL', () => {
     expect(gl).not.toContain('orientationchange');
   });
   it('hero GL caps pixel ratio to 1 on coarse pointers', () => {
@@ -54,5 +54,12 @@ describe('mobile rules', () => {
     expect(css).toMatch(/@property --sn-l/);
     expect(css).toMatch(/@supports not \(animation-timeline: scroll\(\)\)/);
   });
-
+  it('hero shader keeps its original highp precision line (three picks the real precision; fp16 breaks the hash)', () => {
+    expect(gl).toContain('const FRAG = `precision highp float;');
+    expect(gl).not.toContain('mediump');
+  });
+  it('footer links stay inline so running-text line spacing is unchanged', () => {
+    expect(touchBlock).not.toMatch(/\.site-footer a[^}]*display:\s*inline-block/);
+    expect(touchBlock).toMatch(/\.site-footer a[^}]*padding-block/);
+  });
 });

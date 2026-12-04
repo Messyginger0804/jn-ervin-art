@@ -5,11 +5,7 @@ const VERT = `varying vec2 vUv;
 void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
 
 // Domain-warped fbm flow in the site palette: blue/teal paint, gold swirls, a few twinkling stars.
-const FRAG = `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
+const FRAG = `precision highp float;
 uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uMouseF;
 varying vec2 vUv;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
