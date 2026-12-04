@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Short from '../components/Short.astro';
+import SideAd from '../components/SideAd.astro';
 import { CHANNEL_URL, SUBSCRIBE_URL, CHANNEL_VIDEOS_URL } from '../config';
 import { performancesByYear, lessons, shorts, others, playlists, playlistUrl, watchUrl, formatDate } from '../lib/videos';
 ---
@@ -20,6 +21,8 @@ import { performancesByYear, lessons, shorts, others, playlists, playlistUrl, wa
       </div>
     ))}
   </section>
+
+  <SideAd variant="inline" />
 
   <section id="shorts" class="section section--tint" aria-labelledby="h-shorts">
     <span class="blob blob--swirl" data-speed="1" aria-hidden="true"></span><span class="blob blob--spot" data-speed="0.8" aria-hidden="true"></span>
@@ -64,8 +67,11 @@ import { performancesByYear, lessons, shorts, others, playlists, playlistUrl, wa
     </section>
   )}
 
+  <SideAd variant="side" slot="after-main" />
+
   <script>
     import '../scripts/motion';
+    import '../scripts/ad';
   </script>
 
   <script is:inline>

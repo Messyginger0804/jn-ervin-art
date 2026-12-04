@@ -144,3 +144,46 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero__gl { display: none; }
   .card { transform: none; }
 }
+
+/* ---------- DFWSC advertisement (own palette: DFWSC blue/tan, not the school palette) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ad { --ad-blue: #2c6daf; --ad-ink: #14263d; --ad-tan: #c9bd93; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ad-ink); }
+.ad__body { position: relative; background: #fff; border: 2px solid var(--ad-blue); border-top: 6px solid var(--ad-tan); border-radius: 10px; padding: 1rem; box-shadow: 0 6px 20px rgba(20, 38, 61, .18); }
+.ad__badge { margin: 0 0 .5rem; display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #3d4a5c; border: 1px solid #3d4a5c; border-radius: 4px; padding: .05rem .4rem; }
+.ad__logo { width: 8.5rem; max-width: 100%; height: auto; aspect-ratio: 1844 / 965; margin: 0 0 .5rem; }
+.ad__name { margin: 0 0 .35rem; font-weight: 700; font-size: 1rem; color: var(--ad-blue); }
+.ad__copy { margin: 0 0 .85rem; font-size: .9rem; line-height: 1.45; }
+.ad__cta { display: inline-block; background: var(--ad-blue); color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; padding: .55rem .95rem; border-radius: 6px; }
+.ad__cta:hover { background: #1f5189; }
+.ad a:focus-visible, .ad button:focus-visible { outline: 3px solid #14263d; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+.ad__x { position: absolute; top: .3rem; right: .3rem; width: 2rem; height: 2rem; display: grid; place-items: center; font-size: 1.4rem; line-height: 1; border: 1px solid #3d4a5c; border-radius: 6px; background: #fff; color: #14263d; cursor: pointer; }
+.ad__x:hover { background: #eef2f7; }
+
+/* inline card: all narrow screens, and mid widths without JS */
+.ad--inline { max-width: 36rem; margin: 2rem auto; padding: 0 1.25rem; }
+.ad--side { display: none; }
+
+@media (min-width: 1024px) {
+  html.ad-js .ad--inline { display: none; }
+  html.ad-dismissed .ad--side { display: none !important; }
+  .ad--side { display: block; position: fixed; z-index: 40; right: .5rem; top: 50%; translate: 0 -50%; }
+  .ad--side .ad__tab { display: none; }
+  html:not(.ad-js) .ad--side { display: none; }
+  html:not(.ad-js) .ad--inline { display: block; }
+  /* JS on: hidden until visitor passes the hero */
+  html.ad-js .ad--side { visibility: hidden; opacity: 0; }
+  html.ad-js .ad--side.is-in { visibility: visible; opacity: 1; }
+  /* mid widths: slim vertical tab that expands */
+  .ad--side .ad__tab { display: block; position: absolute; right: 0; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; background: var(--ad-blue); color: #fff; border: 0; border-radius: 8px 0 0 8px; padding: .9rem .45rem; font: 700 .85rem/1 system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .ad--side .ad__body { display: none; position: absolute; right: 2.2rem; top: 50%; translate: 0 -50%; width: 15rem; }
+  .ad--side.is-open .ad__body { display: block; }
+  .ad--side.is-open .ad__tab { border-radius: 0; }
+}
+/* wide: full card in the right margin (content column is 70rem + padding) */
+@media (min-width: 1560px) {
+  .ad--side .ad__tab { display: none; }
+  html.ad-js .ad--side .ad__body, .ad--side .ad__body { display: block; position: static; translate: none; width: 11.5rem; }
+  .ad--side { right: 1rem; }
+  html:not(.ad-js) .ad--side { display: block; }
+  html:not(.ad-js) .ad--inline { display: none; }
+}

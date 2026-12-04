@@ -36,6 +36,7 @@ const title = `${SITE_TITLE} | jnervin art performances & lessons`;
     <a class="skip" href="#main">Skip to content</a>
     <slot name="header" />
     <main id="main"><slot /></main>
+    <slot name="after-main" />
     <footer class="site-footer">
       <p>{DISCLAIMER}</p>
       {PROMO.enabled && <p class="site-footer__credit"><a href={PROMO.footerUrl} target="_blank" rel="noopener">{PROMO.label}</a></p>}
