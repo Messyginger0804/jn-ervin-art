@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const VideoSchema = z.object({
   id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
   title: z.string().min(1),
+  displayTitle: z.string().min(1).optional(),
   kind: z.enum(['video', 'short']),
   publishedISO: z.string().nullable(),
   durationText: z.string().nullable(),

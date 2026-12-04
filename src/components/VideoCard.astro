@@ -13,7 +13,7 @@ const date = formatDate(video);
     </span>
     <span class="card__body">
       {video.event && <span class="card__event">{video.event}</span>}
-      <span class="card__title">{video.title}<span class="sr-only"> (opens on YouTube in a new tab)</span></span>
+      <span class="card__title">{video.displayTitle ?? video.title}<span class="sr-only"> (opens on YouTube in a new tab)</span></span>
       {date && <span class="card__date">{date}</span>}
     </span>
   </a>

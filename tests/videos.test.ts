@@ -17,4 +17,18 @@ describe('videos.json contract', () => {
     const { id: _id, ...noId } = videos[0]!;
     expect(VideoSchema.safeParse(noId).success).toBe(false);
   });
+  it('IMG 4310/4311/4314 are 2023 performances with display titles', () => {
+    for (const id of ['ZVjiFuh6WC4', 'O2LBr9z0UN8', 'ZzDoLE1GJ7w']) {
+      const v = VideosSchema.parse(videos).find((x) => x.id === id)!;
+      expect(v.category).toBe('performance');
+      expect(v.year).toBe(2023);
+      expect(v.displayTitle).toMatch(/^Fall 2023 JNE Jags Performance/);
+      expect(v.title).toMatch(/^IMG 43/);
+    }
+  });
+  it('accepts an optional displayTitle and rejects an empty one', () => {
+    const base = videos[0]!;
+    expect(VideoSchema.safeParse({ ...base, displayTitle: 'X' }).success).toBe(true);
+    expect(VideoSchema.safeParse({ ...base, displayTitle: '' }).success).toBe(false);
+  });
 });
