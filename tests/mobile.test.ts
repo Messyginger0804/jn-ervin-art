@@ -44,10 +44,15 @@ describe('mobile rules', () => {
   it('hero GL caps pixel ratio to 1 on coarse pointers', () => {
     expect(gl).toMatch(/coarse\.matches \? 1 : 1\.5/);
   });
-  it('subnav shows edge hints only where links are hidden (local covers over scroll shadows, no animation)', () => {
-    const rule = /\.subnav \{[^}]*\}/.exec(css)?.[0] ?? '';
-    expect(rule).toContain('overflow-x: auto');
-    expect(rule).toMatch(/background:[^;]*local[^;]*scroll/s);
-    expect(rule).not.toMatch(/animation|transition/);
+  it('subnav fades clipped links into each edge via a scroll-driven mask, only on sides with hidden links', () => {
+    const bar = /\.subnav \{[^}]*\}/.exec(css)?.[0] ?? '';
+    const list = /\.subnav ul \{[^}]*\}/.exec(css)?.[0] ?? '';
+    expect(bar).not.toContain('overflow-x');
+    expect(list).toContain('overflow-x: auto');
+    expect(list).toMatch(/mask-image:[^;]*var\(--sn-l\)[^;]*var\(--sn-r\)/);
+    expect(list).toMatch(/animation-timeline: scroll\(self inline\)/);
+    expect(css).toMatch(/@property --sn-l/);
+    expect(css).toMatch(/@supports not \(animation-timeline: scroll\(\)\)/);
   });
+
 });
