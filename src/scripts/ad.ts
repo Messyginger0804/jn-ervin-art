@@ -11,7 +11,6 @@ function dismissed(): boolean {
 
 if (side) {
   root.classList.add('ad-js');
-  const body = side.querySelector<HTMLElement>('.ad__body')!;
   const tab = side.querySelector<HTMLButtonElement>('.ad__tab')!;
   const close = side.querySelector<HTMLButtonElement>('.ad__x')!;
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -52,5 +51,4 @@ if (side) {
   document.addEventListener('click', (e) => {
     if (!wide.matches && side.classList.contains('is-open') && !side.contains(e.target as Node)) setOpen(false);
   });
-  void body;
 }
