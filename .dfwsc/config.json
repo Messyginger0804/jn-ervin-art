@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verification": {
+    "commands": []
+  },
+  "review": {
+    "highRiskPaths": [
+      "**/auth/**",
+      "**/billing/**",
+      "**/payments/**",
+      "**/migrations/**"
+    ]
+  },
+  "safety": {
+    "requireVerificationBeforePush": true,
+    "secrets": {
+      "enabled": true
+    },
+    "pr": {
+      "enabled": true
+    },
+    "completion": {
+      "enabled": true,
+      "hosts": [
+        "claude"
+      ]
+    }
+  }
+}
