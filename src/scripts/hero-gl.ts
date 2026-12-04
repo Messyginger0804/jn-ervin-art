@@ -54,6 +54,8 @@ export function startHeroGL(canvas: HTMLCanvasElement, host: HTMLElement): HeroG
   });
   scene.add(new Mesh(geometry, material));
 
+  // Phones/tablets: render at 1x (heavy fbm shader, battery); touch is never captured (canvas is pointer-events:none, listeners passive).
+  const coarse = window.matchMedia('(pointer: coarse)');
   const target = new Vector2(.5, .5);
   const force = { v: 0 };
   let raf = 0, last = 0, time = 0, visible = true, destroyed = false, lastMove = 0;
@@ -61,7 +63,7 @@ export function startHeroGL(canvas: HTMLCanvasElement, host: HTMLElement): HeroG
   const resize = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse.matches ? 1 : 1.5));
     renderer.setSize(w, h, false);
     material.uniforms.uRes!.value.set(w, h);
     draw();
@@ -94,11 +96,13 @@ export function startHeroGL(canvas: HTMLCanvasElement, host: HTMLElement): HeroG
   const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; visible ? run() : stop(); });
   const ro = new ResizeObserver(resize);
   const onLost = (e: Event) => { e.preventDefault(); stop(); canvas.classList.remove('is-live'); };
+  const onRestored = () => { resize(); canvas.classList.add('is-live'); run(); };
 
   io.observe(host); ro.observe(host);
   window.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
   resize();
   draw();
   canvas.classList.add('is-live');
@@ -111,6 +115,7 @@ export function startHeroGL(canvas: HTMLCanvasElement, host: HTMLElement): HeroG
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       canvas.classList.remove('is-live');
       geometry.dispose(); material.dispose(); renderer.dispose(); renderer.forceContextLoss();
     },

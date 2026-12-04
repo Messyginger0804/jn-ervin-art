@@ -14,7 +14,7 @@
   --font-body: 'Nunito', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--font-body); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: #1d4ed8; }
@@ -41,9 +41,25 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn--ghost { background: #fff; color: var(--ink); }
 .btn--ghost:hover { background: var(--tint); }
 
-.subnav { position: sticky; top: 0; z-index: 10; background: var(--ink); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.subnav::-webkit-scrollbar { display: none; }
-.subnav ul { display: flex; gap: .25rem; padding: .35rem .75rem; max-width: 70rem; margin: 0 auto; }
+.subnav { position: sticky; top: 0; z-index: 10; background: var(--ink); }
+/* The list is the scroller. Links that run off an edge fade out over 3rem; a side with nothing hidden gets no fade, and when all links fit the scroll timeline is inactive so no fade applies. */
+@property --sn-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sn-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes sn-l { from { --sn-l: 0px; } to { --sn-l: 3rem; } }
+@keyframes sn-r { from { --sn-r: 3rem; } to { --sn-r: 0px; } }
+.subnav ul { display: flex; gap: .25rem; padding: .35rem .75rem; max-width: 70rem; margin: 0 auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--sn-l), #000 calc(100% - var(--sn-r)), transparent);
+  animation-name: sn-l, sn-r; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(self inline); animation-range: 0% 3rem, calc(100% - 3rem) 100%; }
+.subnav ul::-webkit-scrollbar { display: none; }
+/* No scroll-driven animation support: keep the plain edge glow (local covers over scroll-attached gradients). */
+@supports not (animation-timeline: scroll()) {
+  .subnav ul { mask-image: none; background:
+    linear-gradient(to right, var(--ink) 40%, transparent) left center / 3rem 100% no-repeat local,
+    linear-gradient(to left, var(--ink) 40%, transparent) right center / 3rem 100% no-repeat local,
+    linear-gradient(to right, rgba(255,255,255,.4), transparent) left center / 1.5rem 100% no-repeat scroll,
+    linear-gradient(to left, rgba(255,255,255,.4), transparent) right center / 1.5rem 100% no-repeat scroll,
+    var(--ink); }
+}
 .subnav a { display: block; color: #fff; text-decoration: none; padding: .5rem .9rem; border-radius: 99px; white-space: nowrap; font-weight: 700; }
 .subnav a:hover { background: rgba(255,255,255,.18); }
 .subnav a:focus-visible { outline-color: var(--yellow); }
@@ -187,4 +203,33 @@ ul { list-style: none; margin: 0; padding: 0; }
   .ad--side { right: 1rem; }
   html:not(.ad-js) .ad--side { display: block; }
   html:not(.ad-js) .ad--inline { display: none; }
+}
+
+/* ---------- Mobile / touch: 44px targets, 16px text, notch safe areas (desktop mouse layout unchanged) ---------- */
+.hero__in, .section, .help, .site-footer { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+.subnav ul { padding-left: max(.75rem, env(safe-area-inset-left)); padding-right: max(.75rem, env(safe-area-inset-right)); }
+.site-footer { padding-bottom: max(2.5rem, calc(1.5rem + env(safe-area-inset-bottom))); }
+.ad--inline { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+@media (max-width: 1023px), (pointer: coarse) {
+  .subnav a { display: flex; align-items: center; min-height: 44px; }
+  .short__link, .ad__cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .ad__cta { padding-inline: 1.1rem; }
+  .ad__x { width: 2.75rem; height: 2.75rem; top: .15rem; right: .15rem; }
+  .morelist a { display: inline-block; padding-block: .7rem; min-height: 44px; }
+  /* Footer links sit in running text: inline padding grows the hit area without touching line boxes. */
+  .site-footer a { padding-block: .7rem; }
+  .morelist { gap: 0; }
+  .card__date, .morelist, .site-footer, .site-footer__credit, .ad__copy, .chip__n { font-size: 1rem; }
+  .ad__badge { font-size: .75rem; }
+  .card__event, .card__dur { font-size: .875rem; }
+  .ad__copy { line-height: 1.5; }
+}
+@media (max-width: 480px) {
+  .hero__kicker { white-space: normal; font-size: .8rem; border-radius: 1rem; }
+}
+
+/* iPad-class touch at desktop widths: the slim ad tab becomes a 44px target and the opened card clears it */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .ad--side .ad__tab { min-width: 44px; min-height: 44px; padding-inline: .9rem; }
+  .ad--side .ad__body { right: 2.9rem; }
 }
