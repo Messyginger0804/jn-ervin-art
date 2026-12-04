@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Short from '../components/Short.astro';
+import SideAd from '../components/SideAd.astro';
+import { CHANNEL_URL, SUBSCRIBE_URL, CHANNEL_VIDEOS_URL } from '../config';
+import { performancesByYear, lessons, shorts, others, playlists, playlistUrl, watchUrl, formatDate } from '../lib/videos';
+---
+<Base>
+  <Hero slot="header" />
+
+  <section id="performances" class="section" aria-labelledby="h-perf">
+    <span class="blob blob--spot" data-speed="1.2" aria-hidden="true"></span><span class="blob blob--swirl" data-speed="0.7" aria-hidden="true"></span>
+    <h2 id="h-perf" class="section__title swipe">School performances</h2>
+    <p class="section__lead">Tap a show to watch it on YouTube. Newest first.</p>
+    {performancesByYear.map(([year, items]) => (
+      <div class="yeargroup">
+        <h3 class="yeargroup__title">{year}</h3>
+        <ul class="grid">{items.map((v) => <VideoCard video={v} />)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <SideAd variant="inline" />
+
+  <section id="shorts" class="section section--tint" aria-labelledby="h-shorts">
+    <span class="blob blob--swirl" data-speed="1" aria-hidden="true"></span><span class="blob blob--spot" data-speed="0.8" aria-hidden="true"></span>
+    <h2 id="h-shorts" class="section__title swipe">Quick shorts</h2>
+    <p class="section__lead">Tap play to watch right here.</p>
+    <ul class="shorts">{shorts.map((v) => <Short video={v} />)}</ul>
+  </section>
+
+  <section id="lessons" class="section" aria-labelledby="h-lessons">
+    <span class="blob blob--spot" data-speed="1" aria-hidden="true"></span>
+    <h2 id="h-lessons" class="section__title swipe">Art lessons</h2>
+    <ul class="grid">{lessons.map((v) => <VideoCard video={v} />)}</ul>
+  </section>
+
+  <section id="playlists" class="section section--tint" aria-labelledby="h-pl">
+    <h2 id="h-pl" class="section__title swipe">Playlists</h2>
+    <ul class="chips">
+      {playlists.map((p) => (
+        <li class="rv"><a class="chip" href={playlistUrl(p.id)} target="_blank" rel="noopener">{p.title} <span class="chip__n">{p.videoCount}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="help" class="help" aria-labelledby="h-help">
+    <span class="blob blob--swirl" data-speed="1.1" aria-hidden="true"></span>
+    <h2 id="h-help" class="section__title swipe">How you can help</h2>
+    <p class="section__lead">A few taps on YouTube help more families find these programs.</p>
+    <ul class="help__grid">
+      <li class="rv"><a class="help__item" href={SUBSCRIBE_URL} target="_blank" rel="noopener"><strong>Subscribe</strong><span>Never miss a new program.</span></a></li>
+      <li class="rv"><a class="help__item" href={CHANNEL_VIDEOS_URL} target="_blank" rel="noopener"><strong>Like</strong><span>Give your favorite video a thumbs up.</span></a></li>
+      <li class="rv"><a class="help__item" href={CHANNEL_VIDEOS_URL} target="_blank" rel="noopener"><strong>Comment</strong><span>Leave a kind word for the performers and teacher.</span></a></li>
+      <li class="rv"><a class="help__item" href={CHANNEL_URL} target="_blank" rel="noopener"><strong>Share</strong><span>Send the channel to a friend or family member.</span></a></li>
+    </ul>
+  </section>
+
+  {others.length > 0 && (
+    <section class="section more" aria-labelledby="h-more">
+      <h2 id="h-more" class="section__title section__title--small swipe">More from the channel</h2>
+      <ul class="morelist">
+        {others.map((v) => <li><a href={watchUrl(v.id)} target="_blank" rel="noopener">{v.title}</a> <span class="card__date">{formatDate(v)}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  <SideAd variant="side" slot="after-main" />
+
+  <script>
+    import '../scripts/motion';
+    import '../scripts/ad';
+  </script>
+
+  <script is:inline>
+    document.querySelectorAll('.lite').forEach(function (el) {
+      var btn = el.querySelector('.lite__btn');
+      var fallback = el.querySelector('.lite__fallback');
+      btn.hidden = false;
+      fallback.removeAttribute('href');
+      fallback.setAttribute('role', 'presentation');
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.tabIndex = -1;
+      function play() {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&playsinline=1&rel=0';
+        f.title = el.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        el.replaceChildren(f);
+        f.focus();
+      }
+      btn.addEventListener('click', play);
+      fallback.addEventListener('click', play);
+    });
+  </script>
+</Base>

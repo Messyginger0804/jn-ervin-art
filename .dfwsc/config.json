@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "verification": {
-    "commands": []
+    "commands": [
+      "npm run test",
+      "npm run check",
+      "npm run build"
+    ]
   },
   "review": {
     "highRiskPaths": [
@@ -12,7 +16,7 @@
     ]
   },
   "safety": {
-    "requireVerificationBeforePush": false,
+    "requireVerificationBeforePush": true,
     "secrets": {
       "enabled": true
     },
@@ -20,7 +24,7 @@
       "enabled": true
     },
     "completion": {
-      "enabled": false,
+      "enabled": true,
       "hosts": [
         "claude"
       ]

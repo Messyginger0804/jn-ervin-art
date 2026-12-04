@@ -1,0 +1,18 @@
+---
+import type { Video } from '../data/schema';
+import { thumb, shortUrl } from '../lib/videos';
+interface Props { video: Video }
+const { video } = Astro.props;
+---
+<li class="short rv">
+  <div class="lite" data-id={video.id} data-title={video.title}>
+    <a class="lite__fallback" href={shortUrl(video.id)} target="_blank" rel="noopener" aria-label={`Play ${video.title} (opens on YouTube)`}>
+      <img src={thumb(video.id)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+    </a>
+    <button class="lite__btn" type="button" hidden aria-label={`Play ${video.title}`}>
+      <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+    </button>
+  </div>
+  <h3 class="short__title">{video.title}</h3>
+  <a class="short__link" href={shortUrl(video.id)} target="_blank" rel="noopener">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+</li>

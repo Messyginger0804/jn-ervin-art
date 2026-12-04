@@ -1,5 +1,5 @@
 version: 2
-
 secret:
-  ignored_paths:
-    - ".dfwsc/install-manifest.json"
+  ignored_matches:
+    - name: sha256 of vendored dfwsc-stack secrets.mjs gate (installer checksum, not a credential)
+      match: 541d584344ee70c86866c14192a47e22e99404cb8f42b84a6d0a8ae25625fb9d

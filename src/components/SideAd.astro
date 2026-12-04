@@ -1,0 +1,23 @@
+---
+import { SIDE_AD } from '../config';
+interface Props { variant: 'inline' | 'side' }
+const { variant } = Astro.props;
+const id = `ad-${variant}`;
+---
+{SIDE_AD.enabled && (
+  <aside class={`ad ad--${variant}`} aria-label="Advertisement" data-ad={variant}>
+    {variant === 'side' && (
+      <button type="button" class="ad__tab" aria-expanded="false" aria-controls={`${id}-body`}>
+        <span>{SIDE_AD.tab}</span>
+      </button>
+    )}
+    <div class="ad__body" id={`${id}-body`}>
+      {variant === 'side' && <button type="button" class="ad__x" aria-label="Dismiss advertisement"><span aria-hidden="true">×</span></button>}
+      <p class="ad__badge">{SIDE_AD.badge}</p>
+      <img class="ad__logo" src="/dfwsc-logo.svg" alt="" width="136" height="71" loading="lazy" decoding="async" />
+      <p class="ad__name">{SIDE_AD.name}</p>
+      <p class="ad__copy">{SIDE_AD.copy}</p>
+      <a class="ad__cta" href={SIDE_AD.url} target="_blank" rel="noopener">{SIDE_AD.cta}<span class="sr-only"> (opens DFW Software Consulting in a new tab)</span></a>
+    </div>
+  </aside>
+)}

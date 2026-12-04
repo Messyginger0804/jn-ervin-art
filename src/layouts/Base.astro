@@ -1,0 +1,46 @@
+---
+import '@fontsource/fredoka/latin-500.css';
+import '@fontsource/fredoka/latin-700.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-700.css';
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESC, INDEXABLE, THEME_COLOR, DISCLAIMER, PROMO, SCHOOL_URL } from '../config';
+const title = `${SITE_TITLE} | jnervin art performances & lessons`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={THEME_COLOR} />
+    <meta name="description" content={SITE_DESC} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={SITE_DESC} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 6000);
+    </script>
+    <style is:global>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition { navigation: none; }
+        *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="after-main" />
+    <footer class="site-footer">
+      <p><a href={SCHOOL_URL} target="_blank" rel="noopener">Visit J.N. Ervin Elementary →</a></p>
+      <p>{DISCLAIMER}</p>
+      {PROMO.enabled && <p class="site-footer__credit"><a href={PROMO.footerUrl} target="_blank" rel="noopener">{PROMO.label}</a></p>}
+    </footer>
+  </body>
+</html>
