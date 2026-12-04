@@ -51,6 +51,7 @@ describe('mobile rules', () => {
     expect(list).toContain('overflow-x: auto');
     expect(list).toMatch(/mask-image:[^;]*var\(--sn-l\)[^;]*var\(--sn-r\)/);
     expect(list).toMatch(/animation-timeline: scroll\(self inline\)/);
+    expect(list).toContain('animation-range: 0% 3rem, calc(100% - 3rem) 100%;');
     expect(css).toMatch(/@property --sn-l/);
     expect(css).toMatch(/@supports not \(animation-timeline: scroll\(\)\)/);
   });

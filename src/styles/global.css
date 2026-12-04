@@ -49,7 +49,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 @keyframes sn-r { from { --sn-r: 3rem; } to { --sn-r: 0px; } }
 .subnav ul { display: flex; gap: .25rem; padding: .35rem .75rem; max-width: 70rem; margin: 0 auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, #000 var(--sn-l), #000 calc(100% - var(--sn-r)), transparent);
-  animation-name: sn-l, sn-r; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(self inline); animation-range: 0% min(3rem, 50%), max(calc(100% - 3rem), 50%) 100%; }
+  animation-name: sn-l, sn-r; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(self inline); animation-range: 0% 3rem, calc(100% - 3rem) 100%; }
 .subnav ul::-webkit-scrollbar { display: none; }
 /* No scroll-driven animation support: keep the plain edge glow (local covers over scroll-attached gradients). */
 @supports not (animation-timeline: scroll()) {
