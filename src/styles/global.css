@@ -14,7 +14,7 @@
   --font-body: 'Nunito', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--font-body); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: #1d4ed8; }
@@ -187,4 +187,31 @@ ul { list-style: none; margin: 0; padding: 0; }
   .ad--side { right: 1rem; }
   html:not(.ad-js) .ad--side { display: block; }
   html:not(.ad-js) .ad--inline { display: none; }
+}
+
+/* ---------- Mobile / touch: 44px targets, 16px text, notch safe areas (desktop mouse layout unchanged) ---------- */
+.hero__in, .section, .help, .site-footer { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+.subnav ul { padding-left: max(.75rem, env(safe-area-inset-left)); padding-right: max(.75rem, env(safe-area-inset-right)); }
+.site-footer { padding-bottom: max(2.5rem, calc(1.5rem + env(safe-area-inset-bottom))); }
+.ad--inline { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+@media (max-width: 1023px), (pointer: coarse) {
+  .subnav a { display: flex; align-items: center; min-height: 44px; }
+  .short__link, .ad__cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .ad__cta { padding-inline: 1.1rem; }
+  .ad__x { width: 2.75rem; height: 2.75rem; top: .15rem; right: .15rem; }
+  .morelist a, .site-footer a { display: inline-block; padding-block: .7rem; min-height: 44px; }
+  .morelist { gap: 0; }
+  .card__date, .morelist, .site-footer, .site-footer__credit, .ad__copy, .chip__n { font-size: 1rem; }
+  .ad__badge { font-size: .75rem; }
+  .card__event, .card__dur { font-size: .875rem; }
+  .ad__copy { line-height: 1.5; }
+}
+@media (max-width: 480px) {
+  .hero__kicker { white-space: normal; font-size: .8rem; border-radius: 1rem; }
+}
+
+/* iPad-class touch at desktop widths: the slim ad tab becomes a 44px target and the opened card clears it */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .ad--side .ad__tab { min-width: 44px; min-height: 44px; padding-inline: .9rem; }
+  .ad--side .ad__body { right: 2.9rem; }
 }
