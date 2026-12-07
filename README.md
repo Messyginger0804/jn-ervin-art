@@ -20,9 +20,9 @@ Unofficial fan site for the jnervin art YouTube channel: a static Astro site tha
 
 ## Updating videos
 
-`npm run refresh` fetches the channel's public YouTube RSS feed, so it needs network access but no API key. It compares feed entries to the ids already in `src/data/videos.json` and appends only new ones, then rewrites that file. Each new entry gets `kind: "video"`, `category: "other"`, `durationText: null`, `event: null`, `publishedISO` from the feed and `year` taken from the published date. Nothing is written if there are no new videos.
+`npm run refresh` fetches the channel's public YouTube RSS feed, so it needs network access but no API key. It compares feed entries to the ids already in `src/data/videos.json` and appends only new ones, then rewrites that file. Each new entry gets `kind: "video"`, `category: "other"`, `durationText: null`, `event: null`, `publishedISO` from the feed and `year` taken from the published date. Nothing is written if there are no new videos. The feed only lists the channel's most recent uploads, so older videos have to be added to `src/data/videos.json` by hand.
 
-After refreshing, curate the new entries by hand in `src/data/videos.json`: set `category`, `event`, `year`, and for shorts set `kind: "short"`; optionally add `displayTitle` and `durationText`.
+After refreshing, curate the new entries by hand in `src/data/videos.json`: set `category`, `event` and `year`, and optionally add `displayTitle` and `durationText`. A short needs both `kind: "short"` and `category: "short"`; `npm test` fails if only one of them is set.
 
 Fields (validated with zod in `src/data/schema.ts`; a malformed record fails the build):
 
