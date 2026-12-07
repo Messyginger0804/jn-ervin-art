@@ -24,9 +24,9 @@
     ".dfwsc/hooks/lib/git.mjs": "b601253df7298da71f529246d2de622d61e16f5ddff798d968a054a88b2d6f41",
     ".dfwsc/hooks/lib/shell.mjs": "7d238b2557f31b97b7f54e011f4e24f77ac4cb1a411234d1aecfeaf99a697038",
     ".dfwsc/hooks/lib/text.mjs": "3cef649288b4b58d75169bcf89c44ade77daec7a81b6a5c4e3a73a41ed8811ab",
-    ".opencode/agents/dfwsc-reviewer.md": "f3072f42cf5331129e4bb67c116767160145b06d5c837c013747317fa227953a",
+    ".opencode/agents/dfwsc-reviewer.md": "c0a14fadfc523e544edcd523caceae28647cad22d7e7591b2b48771c7a33b114",
     ".opencode/commands/dfwsc.md": "515dcb0888078d459e4885ff24ff0e1412ed80a56b09a9235334c4b253154b1f",
-    ".opencode/plugins/dfwsc-safety/index.js": "5b016c883a02aed514e508b35ddce296c76c0f92fc1fd7de8db86c7e8ca3a414",
+    ".opencode/plugins/dfwsc-safety/index.js": "bc71243acc8cdd60dfcfc1ff3e602345550eb19ff8c80370bdfb08161e90e625",
     ".opencode/plugins/dfwsc-safety/lib/config.mjs": "356601eabc8ff58df60cc86e486b56d44afc5c4ed186983ce1fd7828e50ffe62",
     ".opencode/plugins/dfwsc-safety/lib/core.mjs": "e75944c510a98bf05a21198b1c4320a1aef9f1fa0ec2e95a4b3398443c07d696",
     ".opencode/plugins/dfwsc-safety/lib/gates/command-rules.mjs": "00dbafcda6823193bff60d2e22bc9bd4a2ede4e2cb941fd21b542927b0ed9727",
@@ -43,19 +43,20 @@
     ".opencode/plugins/dfwsc-safety/lib/git.mjs": "b601253df7298da71f529246d2de622d61e16f5ddff798d968a054a88b2d6f41",
     ".opencode/plugins/dfwsc-safety/lib/shell.mjs": "7d238b2557f31b97b7f54e011f4e24f77ac4cb1a411234d1aecfeaf99a697038",
     ".opencode/plugins/dfwsc-safety/lib/text.mjs": "3cef649288b4b58d75169bcf89c44ade77daec7a81b6a5c4e3a73a41ed8811ab",
-    ".opencode/skills/dfwsc/SKILL.md": "374f05e7a07c9c9168832025207077c2b752e475992fc5c712532670d00b0d93",
+    ".opencode/plugins/dfwsc-safety/plugin.mjs": "5b016c883a02aed514e508b35ddce296c76c0f92fc1fd7de8db86c7e8ca3a414",
+    ".opencode/skills/dfwsc/SKILL.md": "410c486e43e62a13c50f0a3972266cc35ea26475241ea61e4037f565809d7213",
     ".opencode/skills/dfwsc-context/SKILL.md": "abc7843f0ad6059c2f7be75bc546f4735fb138d1c5a7f3fe8e79d44270fa282b",
-    ".opencode/skills/dfwsc-review/SKILL.md": "5e5053f4587f10a3c704323e20ce85d5b02ff9c12692b4e61cc6ea2665f155d9",
-    ".opencode/skills/dfwsc-ship/SKILL.md": "51f059fb6688e240d7d598faa962acf395e164528e0b7629177d20d10144fd39",
+    ".opencode/skills/dfwsc-review/SKILL.md": "9d96d85c0ff77ea5f536d12ee748a024ac93db38bd06f298858777ad7dcf1d76",
+    ".opencode/skills/dfwsc-ship/SKILL.md": "89d1a20665e164ce0b458b961d226e037b8a2682b6f209baf107bda798b3ab8e",
     ".opencode/skills/dfwsc-verify/SKILL.md": "81255c84edb32d45b41660f81095c193df7fdd89f18796c16ee02e1daaddd0b3",
-    ".claude/skills/dfwsc/SKILL.md": "374f05e7a07c9c9168832025207077c2b752e475992fc5c712532670d00b0d93",
-    ".agents/skills/dfwsc/SKILL.md": "374f05e7a07c9c9168832025207077c2b752e475992fc5c712532670d00b0d93",
+    ".claude/skills/dfwsc/SKILL.md": "410c486e43e62a13c50f0a3972266cc35ea26475241ea61e4037f565809d7213",
+    ".agents/skills/dfwsc/SKILL.md": "410c486e43e62a13c50f0a3972266cc35ea26475241ea61e4037f565809d7213",
     ".claude/skills/dfwsc-context/SKILL.md": "abc7843f0ad6059c2f7be75bc546f4735fb138d1c5a7f3fe8e79d44270fa282b",
     ".agents/skills/dfwsc-context/SKILL.md": "abc7843f0ad6059c2f7be75bc546f4735fb138d1c5a7f3fe8e79d44270fa282b",
-    ".claude/skills/dfwsc-review/SKILL.md": "5e5053f4587f10a3c704323e20ce85d5b02ff9c12692b4e61cc6ea2665f155d9",
-    ".agents/skills/dfwsc-review/SKILL.md": "5e5053f4587f10a3c704323e20ce85d5b02ff9c12692b4e61cc6ea2665f155d9",
-    ".claude/skills/dfwsc-ship/SKILL.md": "51f059fb6688e240d7d598faa962acf395e164528e0b7629177d20d10144fd39",
-    ".agents/skills/dfwsc-ship/SKILL.md": "51f059fb6688e240d7d598faa962acf395e164528e0b7629177d20d10144fd39",
+    ".claude/skills/dfwsc-review/SKILL.md": "9d96d85c0ff77ea5f536d12ee748a024ac93db38bd06f298858777ad7dcf1d76",
+    ".agents/skills/dfwsc-review/SKILL.md": "9d96d85c0ff77ea5f536d12ee748a024ac93db38bd06f298858777ad7dcf1d76",
+    ".claude/skills/dfwsc-ship/SKILL.md": "89d1a20665e164ce0b458b961d226e037b8a2682b6f209baf107bda798b3ab8e",
+    ".agents/skills/dfwsc-ship/SKILL.md": "89d1a20665e164ce0b458b961d226e037b8a2682b6f209baf107bda798b3ab8e",
     ".claude/skills/dfwsc-verify/SKILL.md": "81255c84edb32d45b41660f81095c193df7fdd89f18796c16ee02e1daaddd0b3",
     ".agents/skills/dfwsc-verify/SKILL.md": "81255c84edb32d45b41660f81095c193df7fdd89f18796c16ee02e1daaddd0b3",
     ".dfwsc/config.json": "ea950136aa081c2649bf226a43c130cbb57de74225c57b4056fe6efbfa848de6"
@@ -82,10 +83,6 @@
   },
   "opencode": {
     "createdFile": true,
-    "created": [
-      "automations",
-      "tools",
-      "tools.execute"
-    ]
+    "created": ["automations", "tools", "tools.execute"]
   }
 }

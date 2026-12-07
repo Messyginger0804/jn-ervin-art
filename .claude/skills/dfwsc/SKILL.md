@@ -14,8 +14,8 @@ Own the requested outcome. Use the target repository's instructions and checks r
 3. **Assess risk.** Treat authentication, authorization, payments, billing, migrations, destructive operations, public APIs, infrastructure, and secrets as high risk.
 4. **Make the smallest coherent change.** Follow existing boundaries and naming. Fix root causes, preserve unrelated behavior, and avoid speculative cleanup.
 5. **Prove behavior.** Add or update tests when behavior changes. A bug fix should have evidence that would fail before the fix when practical.
-6. **Verify.** Load the `dfwsc-verify` skill and run the narrowest relevant checks, then the configured broader checks.
-7. **Review.** For high-risk or cross-boundary changes, load `dfwsc-review` and use `dfwsc-reviewer` when available. Resolve findings with evidence.
+6. **Verify.** Load the `dfwsc-verify` skill and run the narrowest relevant checks, then the configured broader checks. These checks are delivery evidence, not the shipping stamp.
+7. **Review.** For high-risk or cross-boundary changes, load `dfwsc-review` and use `dfwsc-reviewer` when available. If the reviewer is installed but cannot be launched from where you are, hand the review to your coordinator rather than skipping it. Resolve findings with evidence.
 8. **Hand off.** Lead with the result. Name files changed, checks run and their status, and remaining uncertainty or manual follow-up.
 9. **Ship, only when the user asks.** Load `dfwsc-ship`.
 
