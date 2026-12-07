@@ -18,6 +18,24 @@ Take committed work on a branch to a reviewed, verified, pushed pull request. In
 6. **Fix loop.** For MUST-FIX and SHOULD-FIX findings: fix, commit, verify, push, re-run PR review (amends the same comment). A round is one batch of fixes followed by a re-review. Stop after 2 fix rounds in total and hand back what remains.
 7. **Report.** Give the PR URL, verdict, open findings, and checks run.
 
+## Roles and handoffs
+
+When the steps are split across agents, one coordinator owns the sequence and these roles stay separate. Loading this skill gives no agent powers its own permissions do not grant.
+
+- **Coordinator:** owns the step order, launches `dfwsc-reviewer` for review, routes valid findings to an implementation worker, and counts fix rounds across every handoff.
+- **Implementation worker:** makes and commits fixes for the findings it was given. It may run focused checks; those are not a stamp.
+- **Check runner:** runs `dfwsc-stack verify` exactly. A different command, or another runner's passing output, never substitutes for it.
+- **Git runner:** runs only the authorized Git and PR steps above. It hands review or fix needs back to the coordinator instead of launching workers or editing code.
+- **PR review (step 5):** the Git runner fetches the PR metadata and diff (PR mode step 1) and returns them to the coordinator. The coordinator gives them to `dfwsc-reviewer`, which writes the findings and verdict on its own. The Git runner then posts or amends that report as written (PR mode steps 3 to 6), using only those GitHub actions. It never writes, edits, or adds findings; if the public-text scan finds something to remove, it hands the report back for redaction. The reviewer never runs commands or uses the network.
+- An agent that cannot perform its step (no subagent, shell, or Git access) stops and hands back what is needed; it never skips the step or substitutes its own.
+- Each handoff states the authorization in force: this skill's push and PR steps and commits for in-scope findings only. It is never permission to commit unrelated changes, merge, deploy, or change shared data.
+
+## Verification evidence
+
+- Checks run before a commit (focused tests, pre-commit hooks, `dfwsc-verify`) are pre-commit evidence. They never create or replace the verification stamp.
+- Only `dfwsc-stack verify` on the clean, committed HEAD writes the stamp. Never write, copy, or edit a stamp by hand.
+- A missing, stale, or config-changed stamp blocks push and PR creation; run verify again. A matching stamp satisfies only that gate; every other gate still applies.
+
 ## Ready
 
 Ready means no MUST-FIX finding is open, the verify stamp matches HEAD, the branch is pushed, and the PR exists. Otherwise report not ready and list the open findings.
